@@ -371,6 +371,8 @@ done
 
 ! grep -rq '/usr/local/bin/brew' "$CHEZMOI_SOURCE/.chezmoiscripts" && pass "scripts target Apple Silicon only" || fail "scripts still branch for Intel brew"
 
+[ "$(env -i bash -c "source '$CHEZMOI_SOURCE/dot_exports'; echo \$LANG")" = "en_US.UTF-8" ] && pass "LANG is UTF-8" || fail "LANG is not en_US.UTF-8"
+
 # 11. Template matrix (env-conditional rendering)
 echo ""
 echo "11) template matrix"
