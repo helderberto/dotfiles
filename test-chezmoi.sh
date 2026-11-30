@@ -353,6 +353,9 @@ opt_backspace=$(ZDOTDIR="$ZSH_TMP" EDITOR=nvim zsh -ic "bindkey '^[^?'" 2>/dev/n
 rm -rf "$ZSH_TMP"
 [[ "$opt_backspace" == *backward-kill-word ]] && pass "opt+backspace deletes word with EDITOR=nvim" || fail "opt+backspace bound to '$opt_backspace' with EDITOR=nvim"
 
+pnpm_env=$(env -i HOME=/tmp/fresh PATH=/usr/bin:/bin bash -c "$(sed -n '/^# pnpm$/,/^# pnpm end$/p' "$CHEZMOI_SOURCE/dot_zshrc")"$'\n''echo "$PNPM_HOME $PATH"')
+[ "$pnpm_env" = "/tmp/fresh/Library/pnpm /tmp/fresh/Library/pnpm/bin:/usr/bin:/bin" ] && pass "zshrc puts pnpm on PATH for any home" || fail "zshrc pnpm env: '$pnpm_env'"
+
 CAPSLOCK_PLIST="$CHEZMOI_SOURCE/private_Library/LaunchAgents/local.capslock-ctrl.plist"
 plutil -lint "$CAPSLOCK_PLIST" >/dev/null 2>&1 && grep -q '"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0' "$CAPSLOCK_PLIST" \
     && pass "capslock maps to left ctrl" || fail "capslock launch agent missing or invalid"
@@ -442,7 +445,7 @@ echo "13) brewfile coverage"
 
 BREWFILE="$CHEZMOI_SOURCE/Brewfile"
 for entry in 'cask "font-jetbrains-mono-nerd-font"' 'cask "shottr"' 'cask "deepl"' \
-    'brew "gh"' 'brew "jq"' 'brew "shellcheck"' 'brew "tree"' 'brew "hyperfine"' 'brew "tig"' 'brew "pandoc"' 'brew "todoist-cli"' \
+    'brew "gh"' 'brew "pnpm"' 'brew "jq"' 'brew "shellcheck"' 'brew "tree"' 'brew "hyperfine"' 'brew "tig"' 'brew "pandoc"' 'brew "todoist-cli"' \
     'mas "The Unarchiver", id: 425424353' 'mas "Presentify", id: 1507246666'; do
     if grep -qF "$entry" "$BREWFILE"; then
         pass "$entry"
