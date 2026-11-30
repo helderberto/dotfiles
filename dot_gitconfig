@@ -117,9 +117,3 @@
 	path = ~/.work-gitconfig
 [includeIf "gitdir:~/workspace/labs/"]
 	path = ~/.gitconfig-personal
-[credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
