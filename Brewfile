@@ -36,7 +36,7 @@ brew "tig"
 brew "pandoc"
 brew "uv"
 brew "todoist-cli"
-brew "acli"
+brew "atlassian/acli/acli", trusted: true
 
 # Container runtime
 brew "colima"
