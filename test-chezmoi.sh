@@ -373,6 +373,8 @@ done
 
 [ "$(env -i bash -c "source '$CHEZMOI_SOURCE/dot_exports'; echo \$LANG")" = "en_US.UTF-8" ] && pass "LANG is UTF-8" || fail "LANG is not en_US.UTF-8"
 
+! grep -qE 'branches: \[main, ' "$CHEZMOI_SOURCE/.github/workflows/ci.yml" && pass "ci pushes run on main only" || fail "ci runs twice on feature branches"
+
 # 11. Template matrix (env-conditional rendering)
 echo ""
 echo "11) template matrix"
