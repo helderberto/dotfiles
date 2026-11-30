@@ -2,11 +2,8 @@
 input=$(cat)
 ESC=$'\e'
 
-model=$(echo "$input" | jq -r '.model.display_name // "Claude"')
-pct_raw=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
-win_size=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
-cost_raw=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
-cwd=$(echo "$input" | jq -r '.cwd // "."')
+# Unit separator, not tab: read collapses consecutive whitespace delimiters
+IFS=$'\x1f' read -r model pct_raw win_size cost_raw cwd < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cost.total_cost_usd // "", .cwd // "."] | map(tostring) | join("\u001f")')
 remote=$(git -C "$cwd" remote get-url origin 2>/dev/null)
 
 # Derive token count from percentage and window size
