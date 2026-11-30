@@ -369,6 +369,8 @@ for tool in lua-language-server js-debug-adapter $NVIM_FORMATTERS; do
     fi
 done
 
+! grep -rq '/usr/local/bin/brew' "$CHEZMOI_SOURCE/.chezmoiscripts" && pass "scripts target Apple Silicon only" || fail "scripts still branch for Intel brew"
+
 # 11. Template matrix (env-conditional rendering)
 echo ""
 echo "11) template matrix"
