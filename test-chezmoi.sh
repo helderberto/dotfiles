@@ -381,12 +381,8 @@ status_full=$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_per
 status_empty=$(echo '{"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
 [ "$status_full" = "Opus | 100K 50%" ] && pass "statusline renders full input without session cost" || fail "statusline full input: '$status_full'"
 [ "$status_empty" = 'Claude | 0 —' ] && pass "statusline renders empty input" || fail "statusline empty input: '$status_empty'"
-status_rate=$(echo '{"cwd":"/","rate_limits":{"five_hour":{"used_percentage":42.3},"seven_day":{"used_percentage":18}}}' | bash "$STATUSLINE" | strip_ansi)
-status_spend_usd=$(echo '{"cwd":"/","rate_limits":{"spend_limit":{"used_percentage":25,"used_usd":30.4,"limit_usd":120}}}' | bash "$STATUSLINE" | strip_ansi)
-status_spend_pct=$(echo '{"cwd":"/","rate_limits":{"spend_limit":{"used_percentage":40}}}' | bash "$STATUSLINE" | strip_ansi)
-[ "$status_rate" = 'Claude | 0 — | 5h 42% 7d 18%' ] && pass "statusline renders rate limits" || fail "statusline rate limits: '$status_rate'"
-[ "$status_spend_usd" = "Claude | 0 — | \$30/\$120 25%" ] && pass "statusline renders spend limit in usd" || fail "statusline spend usd: '$status_spend_usd'"
-[ "$status_spend_pct" = 'Claude | 0 — | spend 40%' ] && pass "statusline renders spend limit percentage" || fail "statusline spend pct: '$status_spend_pct'"
+status_limits=$(echo '{"cwd":"/","rate_limits":{"five_hour":{"used_percentage":42},"spend_limit":{"used_percentage":25,"used_usd":30,"limit_usd":120}}}' | bash "$STATUSLINE" | strip_ansi)
+[ "$status_limits" = 'Claude | 0 —' ] && pass "statusline ignores rate limits" || fail "statusline renders rate limits: '$status_limits'"
 status_effort=$(echo '{"cwd":"/","model":{"display_name":"Opus"},"effort":{"level":"medium"}}' | bash "$STATUSLINE" | strip_ansi)
 [ "$status_effort" = 'Opus medium | 0 —' ] && pass "statusline renders effort level" || fail "statusline effort: '$status_effort'"
 [ "$(grep -c 'jq ' "$STATUSLINE")" -eq 1 ] && pass "statusline calls jq once" || fail "statusline calls jq more than once"

@@ -3,7 +3,7 @@ input=$(cat)
 ESC=$'\e'
 
 # Unit separator, not tab: read collapses consecutive whitespace delimiters
-IFS=$'\x1f' read -r model pct_raw win_size cwd five_hour seven_day spend_pct spend_used spend_limit effort < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cwd // ".", .rate_limits.five_hour.used_percentage // "", .rate_limits.seven_day.used_percentage // "", .rate_limits.spend_limit.used_percentage // "", .rate_limits.spend_limit.used_usd // "", .rate_limits.spend_limit.limit_usd // "", .effort.level // ""] | map(tostring) | join("\u001f")')
+IFS=$'\x1f' read -r model pct_raw win_size cwd effort < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cwd // ".", .effort.level // ""] | map(tostring) | join("\u001f")')
 remote=$(git -C "$cwd" remote get-url origin 2>/dev/null)
 
 # Derive token count from percentage and window size
@@ -79,31 +79,5 @@ if [ -n "$branch" ]; then
 fi
 
 out="${out} ${D}|${R} ${ctx_color}${tokens} ${pct}${R}"
-
-# Usage limit: green < 50%, yellow 50-79%, red 80%+
-limit() {
-  local n
-  n=$(printf '%.0f' "$2")
-  local color="$G"
-  if [ "$n" -ge 50 ]; then color="$Y"; fi
-  if [ "$n" -ge 80 ]; then color="$RE"; fi
-  echo -n "${color}${1}${n}%${R}"
-}
-
-rate=""
-if [ -n "$five_hour" ]; then rate="$(limit "5h " "$five_hour")"; fi
-if [ -n "$seven_day" ]; then rate="${rate:+$rate }$(limit "7d " "$seven_day")"; fi
-if [ -n "$rate" ]; then
-  out="${out} ${D}|${R} ${rate}"
-fi
-
-if [ -n "$spend_pct" ]; then
-  if [ -n "$spend_used" ] && [ -n "$spend_limit" ]; then
-    spend_label=$(printf '$%.0f/$%.0f ' "$spend_used" "$spend_limit")
-  else
-    spend_label="spend "
-  fi
-  out="${out} ${D}|${R} $(limit "$spend_label" "$spend_pct")"
-fi
 
 echo "$out"
