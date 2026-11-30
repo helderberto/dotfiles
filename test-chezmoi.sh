@@ -311,6 +311,14 @@ else
     fail "dot_gitconfig rewrites clones to SSH, breaking installs before key setup"
 fi
 
+for host in https://github.com https://gist.github.com; do
+    if git config -f "$GITCONFIG" --get-all "credential.$host.helper" | grep -qx '!/opt/homebrew/bin/gh auth git-credential'; then
+        pass "dot_gitconfig uses gh credentials for $host"
+    else
+        fail "dot_gitconfig missing gh credential helper for $host"
+    fi
+done
+
 IDENTITY_HOME="$(mktemp -d)"
 cp "$GITCONFIG" "$IDENTITY_HOME/.gitconfig"
 cp "$CHEZMOI_SOURCE/dot_gitconfig-personal" "$IDENTITY_HOME/.gitconfig-personal" 2>/dev/null || true
@@ -353,7 +361,7 @@ opt_backspace=$(ZDOTDIR="$ZSH_TMP" EDITOR=nvim zsh -ic "bindkey '^[^?'" 2>/dev/n
 rm -rf "$ZSH_TMP"
 [[ "$opt_backspace" == *backward-kill-word ]] && pass "opt+backspace deletes word with EDITOR=nvim" || fail "opt+backspace bound to '$opt_backspace' with EDITOR=nvim"
 
-pnpm_env=$(env -i HOME=/tmp/fresh PATH=/usr/bin:/bin bash -c "$(sed -n '/^# pnpm$/,/^# pnpm end$/p' "$CHEZMOI_SOURCE/dot_zshrc")"$'\n''echo "$PNPM_HOME $PATH"')
+pnpm_env=$(env -i HOME=/tmp/fresh PATH=/usr/bin:/bin bash -c "$(sed -n '/^# pnpm$/,/^# pnpm end$/p' "$CHEZMOI_SOURCE/dot_zshrc")"$'\n'"echo \"\$PNPM_HOME \$PATH\"")
 [ "$pnpm_env" = "/tmp/fresh/Library/pnpm /tmp/fresh/Library/pnpm/bin:/usr/bin:/bin" ] && pass "zshrc puts pnpm on PATH for any home" || fail "zshrc pnpm env: '$pnpm_env'"
 
 CAPSLOCK_PLIST="$CHEZMOI_SOURCE/private_Library/LaunchAgents/local.capslock-ctrl.plist"
