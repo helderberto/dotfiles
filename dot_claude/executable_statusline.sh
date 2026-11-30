@@ -3,7 +3,7 @@ input=$(cat)
 ESC=$'\e'
 
 # Unit separator, not tab: read collapses consecutive whitespace delimiters
-IFS=$'\x1f' read -r model pct_raw win_size cost_raw cwd five_hour seven_day spend_pct spend_used spend_limit effort < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cost.total_cost_usd // "", .cwd // ".", .rate_limits.five_hour.used_percentage // "", .rate_limits.seven_day.used_percentage // "", .rate_limits.spend_limit.used_percentage // "", .rate_limits.spend_limit.used_usd // "", .rate_limits.spend_limit.limit_usd // "", .effort.level // ""] | map(tostring) | join("\u001f")')
+IFS=$'\x1f' read -r model pct_raw win_size cwd five_hour seven_day spend_pct spend_used spend_limit effort < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cwd // ".", .rate_limits.five_hour.used_percentage // "", .rate_limits.seven_day.used_percentage // "", .rate_limits.spend_limit.used_percentage // "", .rate_limits.spend_limit.used_usd // "", .rate_limits.spend_limit.limit_usd // "", .effort.level // ""] | map(tostring) | join("\u001f")')
 remote=$(git -C "$cwd" remote get-url origin 2>/dev/null)
 
 # Derive token count from percentage and window size
@@ -32,12 +32,6 @@ fi
 branch=""
 if command -v git >/dev/null 2>&1 && [ -n "$cwd" ] && git -C "$cwd" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   branch=$(git -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null || true)
-fi
-
-# Cost
-cost=""
-if [ -n "$cost_raw" ] && awk "BEGIN { exit !($cost_raw > 0) }" 2>/dev/null; then
-  cost=$(printf '$%.2f' "$cost_raw")
 fi
 
 # Build URLs from git remote
@@ -85,10 +79,6 @@ if [ -n "$branch" ]; then
 fi
 
 out="${out} ${D}|${R} ${ctx_color}${tokens} ${pct}${R}"
-
-if [ -n "$cost" ]; then
-  out="${out} ${D}|${R} ${Y}${cost}${R}"
-fi
 
 # Usage limit: green < 50%, yellow 50-79%, red 80%+
 limit() {
