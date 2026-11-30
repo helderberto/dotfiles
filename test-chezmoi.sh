@@ -311,6 +311,14 @@ else
     fail "dot_gitconfig rewrites clones to SSH, breaking installs before key setup"
 fi
 
+for host in https://github.com https://gist.github.com; do
+    if git config -f "$GITCONFIG" --get-all "credential.$host.helper" | grep -qx '!/opt/homebrew/bin/gh auth git-credential'; then
+        pass "dot_gitconfig uses gh credentials for $host"
+    else
+        fail "dot_gitconfig missing gh credential helper for $host"
+    fi
+done
+
 IDENTITY_HOME="$(mktemp -d)"
 cp "$GITCONFIG" "$IDENTITY_HOME/.gitconfig"
 cp "$CHEZMOI_SOURCE/dot_gitconfig-personal" "$IDENTITY_HOME/.gitconfig-personal" 2>/dev/null || true
