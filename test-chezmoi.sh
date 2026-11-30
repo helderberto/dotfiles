@@ -379,8 +379,12 @@ STATUSLINE="$CHEZMOI_SOURCE/dot_claude/executable_statusline.sh"
 strip_ansi() { sed -E $'s/\e\\[[0-9;]*m//g; s/\e\\]8;;[^\e]*\e\\\\//g'; }
 status_full=$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":50,"context_window_size":200000},"cost":{"total_cost_usd":1.5},"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
 status_empty=$(echo '{"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
-[ "$status_full" = "Opus | 100K 50% | \$1.50" ] && pass "statusline renders full input" || fail "statusline full input: '$status_full'"
+[ "$status_full" = "Opus | 100K 50%" ] && pass "statusline renders full input without session cost or tips" || fail "statusline full input: '$status_full'"
 [ "$status_empty" = 'Claude | 0 —' ] && pass "statusline renders empty input" || fail "statusline empty input: '$status_empty'"
+status_limits=$(echo '{"cwd":"/","rate_limits":{"five_hour":{"used_percentage":42},"seven_day":{"used_percentage":18}}}' | bash "$STATUSLINE" | strip_ansi)
+[ "$status_limits" = 'Claude | 0 —' ] && pass "statusline ignores rate limits" || fail "statusline renders rate limits: '$status_limits'"
+status_effort=$(echo '{"cwd":"/","model":{"display_name":"Opus"},"effort":{"level":"medium"}}' | bash "$STATUSLINE" | strip_ansi)
+[ "$status_effort" = 'Opus medium | 0 —' ] && pass "statusline renders effort level" || fail "statusline effort: '$status_effort'"
 [ "$(grep -c 'jq ' "$STATUSLINE")" -eq 1 ] && pass "statusline calls jq once" || fail "statusline calls jq more than once"
 
 # 11. Template matrix (env-conditional rendering)

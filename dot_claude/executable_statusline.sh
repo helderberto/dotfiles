@@ -3,7 +3,7 @@ input=$(cat)
 ESC=$'\e'
 
 # Unit separator, not tab: read collapses consecutive whitespace delimiters
-IFS=$'\x1f' read -r model pct_raw win_size cost_raw cwd < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cost.total_cost_usd // "", .cwd // "."] | map(tostring) | join("\u001f")')
+IFS=$'\x1f' read -r model pct_raw win_size cwd effort < <(echo "$input" | jq -r '[.model.display_name // "Claude", .context_window.used_percentage // "", .context_window.context_window_size // "", .cwd // ".", .effort.level // ""] | map(tostring) | join("\u001f")')
 remote=$(git -C "$cwd" remote get-url origin 2>/dev/null)
 
 # Derive token count from percentage and window size
@@ -34,12 +34,6 @@ if command -v git >/dev/null 2>&1 && [ -n "$cwd" ] && git -C "$cwd" rev-parse --
   branch=$(git -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null || true)
 fi
 
-# Cost
-cost=""
-if [ -n "$cost_raw" ] && awk "BEGIN { exit !($cost_raw > 0) }" 2>/dev/null; then
-  cost=$(printf '$%.2f' "$cost_raw")
-fi
-
 # Build URLs from git remote
 repo_url=""
 repo_name=""
@@ -68,6 +62,10 @@ link() { echo -n "${ESC}]8;;${2}${ESC}\\${1}${ESC}]8;;${ESC}\\"; }
 # Build output
 out="${C}${model}${R}"
 
+if [ -n "$effort" ]; then
+  out="${out} ${D}${effort}${R}"
+fi
+
 if [ -n "$repo_name" ]; then
   if [ -n "$repo_url" ]; then
     out="${out} ${D}|${R} ${D}$(link "$repo_name" "$repo_url")${R}"
@@ -81,9 +79,5 @@ if [ -n "$branch" ]; then
 fi
 
 out="${out} ${D}|${R} ${ctx_color}${tokens} ${pct}${R}"
-
-if [ -n "$cost" ]; then
-  out="${out} ${D}|${R} ${Y}${cost}${R}"
-fi
 
 echo "$out"
