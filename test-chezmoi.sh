@@ -353,7 +353,7 @@ opt_backspace=$(ZDOTDIR="$ZSH_TMP" EDITOR=nvim zsh -ic "bindkey '^[^?'" 2>/dev/n
 rm -rf "$ZSH_TMP"
 [[ "$opt_backspace" == *backward-kill-word ]] && pass "opt+backspace deletes word with EDITOR=nvim" || fail "opt+backspace bound to '$opt_backspace' with EDITOR=nvim"
 
-pnpm_env=$(env -i HOME=/tmp/fresh PATH=/usr/bin:/bin bash -c "$(sed -n '/^# pnpm$/,/^# pnpm end$/p' "$CHEZMOI_SOURCE/dot_zshrc")"$'\n''echo "$PNPM_HOME $PATH"')
+pnpm_env=$(env -i HOME=/tmp/fresh PATH=/usr/bin:/bin bash -c "$(sed -n '/^# pnpm$/,/^# pnpm end$/p' "$CHEZMOI_SOURCE/dot_zshrc")"$'\n'"echo \"\$PNPM_HOME \$PATH\"")
 [ "$pnpm_env" = "/tmp/fresh/Library/pnpm /tmp/fresh/Library/pnpm/bin:/usr/bin:/bin" ] && pass "zshrc puts pnpm on PATH for any home" || fail "zshrc pnpm env: '$pnpm_env'"
 
 CAPSLOCK_PLIST="$CHEZMOI_SOURCE/private_Library/LaunchAgents/local.capslock-ctrl.plist"
