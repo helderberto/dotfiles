@@ -80,4 +80,13 @@ fi
 
 out="${out} ${D}|${R} ${ctx_color}${tokens} ${pct}${R}"
 
+# Dumb zone: quality drops past 40% of the window or 100K tokens, whichever comes first
+dumb_zone=100000
+if [ -n "$win_size" ] && [ $(( win_size * 40 / 100 )) -lt "$dumb_zone" ]; then
+  dumb_zone=$(( win_size * 40 / 100 ))
+fi
+if [ "$raw" -ge "$dumb_zone" ]; then
+  out="${out} ${D}|${R} ${Y}dumb zone: /compact or /clear${R}"
+fi
+
 echo "$out"
