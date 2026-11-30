@@ -86,7 +86,7 @@ if [ -n "$win_size" ] && [ $(( win_size * 40 / 100 )) -lt "$dumb_zone" ]; then
   dumb_zone=$(( win_size * 40 / 100 ))
 fi
 if [ "$raw" -ge "$dumb_zone" ]; then
-  out="${out} ${D}|${R} ${Y}dumb zone: /compact or /clear${R}"
+  out="${out} ${D}|${R} ${Y}dumb zone: /compact or /handoff${R}"
 fi
 
 echo "$out"

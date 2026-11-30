@@ -379,12 +379,12 @@ STATUSLINE="$CHEZMOI_SOURCE/dot_claude/executable_statusline.sh"
 strip_ansi() { sed -E $'s/\e\\[[0-9;]*m//g; s/\e\\]8;;[^\e]*\e\\\\//g'; }
 status_full=$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":50,"context_window_size":200000},"cost":{"total_cost_usd":1.5},"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
 status_empty=$(echo '{"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
-[ "$status_full" = "Opus | 100K 50% | dumb zone: /compact or /clear" ] && pass "statusline renders full input without session cost" || fail "statusline full input: '$status_full'"
+[ "$status_full" = "Opus | 100K 50% | dumb zone: /compact or /handoff" ] && pass "statusline renders full input without session cost" || fail "statusline full input: '$status_full'"
 zone() { echo "{\"cwd\":\"/\",\"context_window\":{\"used_percentage\":$1,\"context_window_size\":$2}}" | bash "$STATUSLINE" | strip_ansi; }
 [ "$(zone 30 200000)" = 'Claude | 60K 30%' ] && pass "statusline no tip in smart zone" || fail "statusline smart zone: '$(zone 30 200000)'"
 [ "$(zone 9 1000000)" = 'Claude | 90K 9%' ] && pass "statusline no tip under 100K on 1M window" || fail "statusline 1M smart zone: '$(zone 9 1000000)'"
-[ "$(zone 12 1000000)" = 'Claude | 120K 12% | dumb zone: /compact or /clear' ] && pass "statusline tips past 100K on 1M window" || fail "statusline 1M dumb zone: '$(zone 12 1000000)'"
-[ "$(zone 45 200000)" = 'Claude | 90K 45% | dumb zone: /compact or /clear' ] && pass "statusline tips past 40% of window" || fail "statusline 40% dumb zone: '$(zone 45 200000)'"
+[ "$(zone 12 1000000)" = 'Claude | 120K 12% | dumb zone: /compact or /handoff' ] && pass "statusline tips past 100K on 1M window" || fail "statusline 1M dumb zone: '$(zone 12 1000000)'"
+[ "$(zone 45 200000)" = 'Claude | 90K 45% | dumb zone: /compact or /handoff' ] && pass "statusline tips past 40% of window" || fail "statusline 40% dumb zone: '$(zone 45 200000)'"
 [ "$status_empty" = 'Claude | 0 —' ] && pass "statusline renders empty input" || fail "statusline empty input: '$status_empty'"
 status_limits=$(echo '{"cwd":"/","rate_limits":{"five_hour":{"used_percentage":42},"seven_day":{"used_percentage":18}}}' | bash "$STATUSLINE" | strip_ansi)
 [ "$status_limits" = 'Claude | 0 —' ] && pass "statusline ignores rate limits" || fail "statusline renders rate limits: '$status_limits'"
