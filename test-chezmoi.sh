@@ -369,6 +369,20 @@ for tool in lua-language-server js-debug-adapter $NVIM_FORMATTERS; do
     fi
 done
 
+! grep -rq '/usr/local/bin/brew' "$CHEZMOI_SOURCE/.chezmoiscripts" && pass "scripts target Apple Silicon only" || fail "scripts still branch for Intel brew"
+
+[ "$(env -i bash -c "source '$CHEZMOI_SOURCE/dot_exports'; echo \$LANG")" = "en_US.UTF-8" ] && pass "LANG is UTF-8" || fail "LANG is not en_US.UTF-8"
+
+! grep -qE 'branches: \[main, ' "$CHEZMOI_SOURCE/.github/workflows/ci.yml" && pass "ci pushes run on main only" || fail "ci runs twice on feature branches"
+
+STATUSLINE="$CHEZMOI_SOURCE/dot_claude/executable_statusline.sh"
+strip_ansi() { sed -E $'s/\e\\[[0-9;]*m//g; s/\e\\]8;;[^\e]*\e\\\\//g'; }
+status_full=$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":50,"context_window_size":200000},"cost":{"total_cost_usd":1.5},"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
+status_empty=$(echo '{"cwd":"/"}' | bash "$STATUSLINE" | strip_ansi)
+[ "$status_full" = "Opus | 100K 50% | \$1.50" ] && pass "statusline renders full input" || fail "statusline full input: '$status_full'"
+[ "$status_empty" = 'Claude | 0 —' ] && pass "statusline renders empty input" || fail "statusline empty input: '$status_empty'"
+[ "$(grep -c 'jq ' "$STATUSLINE")" -eq 1 ] && pass "statusline calls jq once" || fail "statusline calls jq more than once"
+
 # 11. Template matrix (env-conditional rendering)
 echo ""
 echo "11) template matrix"
