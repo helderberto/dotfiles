@@ -29,16 +29,5 @@
       "effortLevel": "medium"
     }
   },
-  "skipDangerousModePermissionPrompt": true,
-  "extraKnownMarketplaces": {
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "ponytail@ponytail": false
-  }
+  "skipDangerousModePermissionPrompt": true
 }
