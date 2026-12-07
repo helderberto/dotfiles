@@ -19,5 +19,50 @@
   "autoMemoryEnabled": false,
   "autoCompactEnabled": false,
   "idleCompaction": false,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "env": {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "skillOverrides": {
+    "todoist-cli": "off",
+    "hb:perf-audit": "off",
+    "hb:domain-modeling": "off",
+    "hb:frontend-ui-engineering": "off",
+    "hb:harden": "off",
+    "hb:refactor": "off",
+    "hb:sketch": "off",
+    "hb:visual-review": "off",
+    "hb:a11y-audit": "off",
+    "hb:deps-audit": "off",
+    "hb:i18n": "off",
+    "hb:prototype": "off",
+    "hb:source-driven": "off",
+    "hb:safe-repo": "off"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": false
+  },
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
+    }
+  }
 }
