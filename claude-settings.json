@@ -40,13 +40,5 @@
   },
   "enabledPlugins": {
     "ponytail@ponytail": false
-  },
-  "pluginConfigs": {
-    "ponytail@ponytail": {
-      "options": {
-        "ledger": true,
-        "sendNames": true
-      }
-    }
   }
 }
