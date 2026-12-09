@@ -1,0 +1,10 @@
+# grove settings. Delete a line to use its default.
+
+# Color theme. "grove themes" lists them. The --theme flag overrides it.
+theme = "branch"
+
+# Picker key bindings. Allowed: "default", "vim".
+keymap = "default"
+
+# Show sessions whose directory is gone. The --all flag overrides it.
+show_gone = false
