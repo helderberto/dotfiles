@@ -8,3 +8,4 @@ keymap = "vim"
 
 # Show sessions whose directory is gone. The --all flag overrides it.
 show_gone = false
+group_by_repo = true
