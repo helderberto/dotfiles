@@ -11,7 +11,7 @@ source $HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
 # zsh-completions
-FPATH=$HOMEBREW_PREFIX/share/zsh-completions:$FPATH
+FPATH=$HOMEBREW_PREFIX/share/zsh-completions:$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH
 
 # Performance optimizations
 # Compile zcompdump if modified, to increase startup speed
