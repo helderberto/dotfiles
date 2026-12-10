@@ -87,6 +87,5 @@ alias nlsg="npm list -g --depth=0"  # list global packages
 alias nv="npm version"              # version management
 
 # Claude CLI (native install)
-# alias claude won't work — claude is a shell function (_cmux_claude_wrapper_command)
 alias ca="claude"
 
