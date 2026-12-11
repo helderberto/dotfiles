@@ -95,7 +95,7 @@ These need a login or a manual step:
 | Raycast | Turn off Spotlight's `⌘ Space` (System Settings → Keyboard → Keyboard Shortcuts → Spotlight). Import the `.rayconfig` |
 | Shottr | Allow Screen Recording. Enter the license key |
 | VSCode | Turn on Settings Sync. It restores settings and extensions |
-| Claude, Chrome, Todoist, Slack, Obsidian, Spotify, 1Password | Sign in |
+| Claude, Chrome, Slack, Obsidian, Spotify, 1Password | Sign in |
 
 Claude Code:
 

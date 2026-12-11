@@ -35,7 +35,6 @@ brew "hyperfine"
 brew "tig"
 brew "pandoc"
 brew "uv"
-brew "todoist-cli"
 brew "atlassian/acli/acli", trusted: true
 
 # Container runtime
@@ -71,7 +70,6 @@ cask "raycast"
 cask "shottr"
 cask "slack"
 cask "spotify"
-cask "todoist-app"
 cask "visual-studio-code"
 
 # Mac App Store

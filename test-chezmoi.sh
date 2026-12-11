@@ -445,7 +445,7 @@ echo "13) brewfile coverage"
 
 BREWFILE="$CHEZMOI_SOURCE/Brewfile"
 for entry in 'cask "font-jetbrains-mono-nerd-font"' 'cask "shottr"' 'cask "deepl"' \
-    'brew "gh"' 'brew "pnpm"' 'brew "jq"' 'brew "shellcheck"' 'brew "tree"' 'brew "hyperfine"' 'brew "tig"' 'brew "pandoc"' 'brew "todoist-cli"' \
+    'brew "gh"' 'brew "pnpm"' 'brew "jq"' 'brew "shellcheck"' 'brew "tree"' 'brew "hyperfine"' 'brew "tig"' 'brew "pandoc"' \
     'brew "atlassian/acli/acli", trusted: true' 'mas "The Unarchiver", id: 425424353' 'mas "Presentify", id: 1507246666'; do
     if grep -qF "$entry" "$BREWFILE"; then
         pass "$entry"
@@ -493,6 +493,8 @@ grep -qx 'cask "claude"' "$BREWFILE" && pass "claude desktop via brew" || fail "
 ! grep -q '^cask "claude-code' "$BREWFILE" && pass "claude code installed natively, not via brew" || fail "claude-code cask in Brewfile"
 
 grep -q 'add_app_to_dock "Claude"' "$CHEZMOI_SOURCE/.chezmoiscripts/run_once_after_dock.sh" && pass "Claude in Dock" || fail "Claude missing from Dock"
+grep -q 'add_app_to_dock "Reminders"' "$CHEZMOI_SOURCE/.chezmoiscripts/run_once_after_dock.sh" && pass "Reminders in Dock" || fail "Reminders missing from Dock"
+! grep -rqi "todoist" "$BREWFILE" "$CHEZMOI_SOURCE/.chezmoiscripts" "$CHEZMOI_SOURCE/README.md" && pass "no todoist references" || fail "todoist still referenced"
 
 grep -q '^defaults write' "$CHEZMOI_SOURCE/.chezmoiscripts/run_onchange_after_macos.sh" 2>/dev/null && pass "macos defaults script present" || fail "macos defaults script missing"
 
@@ -506,7 +508,6 @@ else
 fi
 grep -qF '~/.claude/statusline.sh' "$CLAUDE_SCRIPT" 2>/dev/null && pass "claude script wires statusline" || fail "claude script doesn't wire statusline"
 grep -qF 'chrome-devtools-mcp' "$CLAUDE_SCRIPT" 2>/dev/null && pass "claude script adds chrome-devtools mcp" || fail "claude script doesn't add chrome-devtools mcp"
-grep -qF 'td skill install claude-code' "$CLAUDE_SCRIPT" 2>/dev/null && pass "claude script installs todoist skill" || fail "claude script doesn't install todoist skill"
 grep -qF 'claude plugin install hb@helderberto-skills' "$CLAUDE_SCRIPT" 2>/dev/null && pass "claude script installs hb plugin" || fail "claude script doesn't install hb plugin"
 CLAUDE_SEED="$CHEZMOI_SOURCE/claude-settings.json"
 jq -e '.attribution.commit == "" and .idleCompaction == false and .editorMode == "vim"' "$CLAUDE_SEED" >/dev/null 2>&1 && pass "claude settings seed valid" || fail "claude settings seed missing or invalid"
