@@ -34,6 +34,8 @@ brew "tree-sitter-cli"
 brew "hyperfine"
 brew "tig"
 brew "pandoc"
+brew "ast-grep"
+brew "git-delta"
 brew "uv"
 brew "atlassian/acli/acli", trusted: true
 
