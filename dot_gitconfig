@@ -9,6 +9,14 @@
   excludesfile = ~/.gitignore_global
   attributesfile = ~/.gitattributes
   ignorecase = false
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  dark = true
 
 [init]
   defaultBranch = main

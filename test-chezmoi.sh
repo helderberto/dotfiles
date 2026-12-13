@@ -311,6 +311,13 @@ else
     fail "dot_gitconfig rewrites clones to SSH, breaking installs before key setup"
 fi
 
+if [ "$(git config -f "$GITCONFIG" core.pager)" = "delta" ] && \
+   [ "$(git config -f "$GITCONFIG" interactive.diffFilter)" = "delta --color-only" ]; then
+    pass "dot_gitconfig pages diffs through delta"
+else
+    fail "dot_gitconfig does not use delta"
+fi
+
 IDENTITY_HOME="$(mktemp -d)"
 cp "$GITCONFIG" "$IDENTITY_HOME/.gitconfig"
 cp "$CHEZMOI_SOURCE/dot_gitconfig-personal" "$IDENTITY_HOME/.gitconfig-personal" 2>/dev/null || true
