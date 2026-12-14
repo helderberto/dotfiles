@@ -19,10 +19,10 @@ vim.o.splitbelow = true -- Horizontal splits will automatically be below
 vim.o.splitright = true -- Vertical splits will automatically be to the right
 vim.o.foldmethod = 'expr' -- Folding method (expr, syntax, indent)
 vim.o.foldlevelstart = 10 -- Start folded (0 = all unfolded, 99 = all folded)
-vim.o.foldexpr = 'nvim_treesitter#foldexpr()' -- Fold based on treesitter syntax
-vim.bo.expandtab = true -- Use spaces instead of tabs
-vim.bo.tabstop = 2 -- Insert 2 spaces for a tab
-vim.bo.shiftwidth = 2 -- Change the number of space characters inserted for indentation
+vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- Fold based on treesitter syntax
+vim.o.expandtab = true -- Use spaces instead of tabs
+vim.o.tabstop = 2 -- Insert 2 spaces for a tab
+vim.o.shiftwidth = 2 -- Change the number of space characters inserted for indentation
 vim.o.list = true -- Show some invisible characters (tabs...)
 -- vim.o.listchars = 'eol:¬,space:⋅,tab:>-,trail:~' -- Visible characters for formatting
 vim.o.backup = false -- don"t create backup file
