@@ -14,6 +14,9 @@ return {
         typescriptreact = { 'prettierd' },
         markdown = { 'prettierd' },
         json = { 'prettierd' },
+        css = { 'prettierd' },
+        scss = { 'prettierd' },
+        yaml = { 'prettierd' },
         html = { 'prettierd' },
       },
 

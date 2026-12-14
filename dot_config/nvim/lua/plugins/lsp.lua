@@ -30,6 +30,8 @@ return {
         'html',
         'jsonls',
         'gopls',
+        'yamlls',
+        'cssmodules_ls',
       },
     })
     require('mason-tool-installer').setup({
