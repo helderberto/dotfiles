@@ -28,8 +28,7 @@ return {
 
       vim.api.nvim_create_autocmd('FileType', {
         callback = function(args)
-          -- nvim 0.12 ships bundled markdown parsers; injections conflict with nvim-treesitter queries
-          if args.match == 'markdown' or not pcall(vim.treesitter.start, args.buf) then
+          if not pcall(vim.treesitter.start, args.buf) then
             return
           end
           vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
