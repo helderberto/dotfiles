@@ -29,10 +29,11 @@ return {
         'cssls',
         'html',
         'jsonls',
+        'gopls',
       },
     })
     require('mason-tool-installer').setup({
-      ensure_installed = { 'lua-language-server', 'prettierd', 'js-debug-adapter' },
+      ensure_installed = { 'lua-language-server', 'prettierd', 'js-debug-adapter', 'goimports' },
     })
 
     vim.diagnostic.config({
