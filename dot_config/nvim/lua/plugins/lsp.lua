@@ -1,45 +1,25 @@
 return {
-  'VonHeikemen/lsp-zero.nvim',
+  'neovim/nvim-lspconfig',
   dependencies = {
-    -- LSP Support
-    { 'neovim/nvim-lspconfig' },
     { 'williamboman/mason.nvim' },
     { 'williamboman/mason-lspconfig.nvim' },
     { 'WhoIsSethDaniel/mason-tool-installer.nvim' },
+    { 'hrsh7th/cmp-nvim-lsp' },
   },
 
   config = function()
-    -- https://github.com/VonHeikemen/lsp-zero.nvim/blob/main/advance-usage.md
-    -- https://github.com/VonHeikemen/lsp-zero.nvim/blob/v2.x/doc/md/lsp.md#you-might-not-need-lsp-zero
-    local lsp_zero = require('lsp-zero')
+    vim.lsp.config('*', {
+      capabilities = require('cmp_nvim_lsp').default_capabilities(),
+    })
 
-    -- Use vim.lsp.config instead of lsp_zero.configure
     vim.lsp.config('lua_ls', {
-      cmd = { 'lua-language-server' },
-      root_markers = {
-        '.luarc.json',
-        '.luarc.jsonc',
-        '.luacheckrc',
-        '.stylua.toml',
-        'stylua.toml',
-        'selene.toml',
-        'selene.yml',
-        '.git',
-      },
       settings = {
         Lua = {
-          runtime = {
-            version = 'LuaJIT',
-            path = vim.split(package.path, ';'),
-          },
-          diagnostics = {
-            globals = { 'vim' },
-          },
+          runtime = { version = 'LuaJIT' },
+          diagnostics = { globals = { 'vim' } },
         },
       },
     })
-
-    lsp_zero.setup()
 
     require('mason').setup({})
     require('mason-lspconfig').setup({
@@ -49,9 +29,6 @@ return {
         'cssls',
         'html',
         'jsonls',
-      },
-      handlers = {
-        lsp_zero.default_setup,
       },
     })
     require('mason-tool-installer').setup({
@@ -63,54 +40,39 @@ return {
       underline = true,
     })
 
-    local lsp = require('lsp-zero')
+    vim.api.nvim_create_autocmd('LspAttach', {
+      callback = function(args)
+        local maps = {
+          { 'gd', vim.lsp.buf.definition, 'Goto Definition' },
+          { 'gD', vim.lsp.buf.declaration, 'Goto declaration' },
+          { 'gI', vim.lsp.buf.implementation, 'Goto implementation' },
+          { 'gr', vim.lsp.buf.references, 'Goto references' },
+          { '<leader>cr', vim.lsp.buf.rename, 'Rename' },
+          {
+            '<leader>lk',
+            function()
+              vim.diagnostic.jump({ count = -1, float = true })
+            end,
+            'Goto previous diagnostic',
+          },
+          {
+            '<leader>lj',
+            function()
+              vim.diagnostic.jump({ count = 1, float = true })
+            end,
+            'Goto next diagnostic',
+          },
+          { '<leader>ca', vim.lsp.buf.code_action, 'Code Action', mode = { 'n', 'v' } },
+          { '<leader>gK', vim.lsp.buf.signature_help, 'Signature Help' },
+          { '<C-k>', vim.lsp.buf.signature_help, 'Signature Help' },
+          { '<leader>li', '<cmd>checkhealth vim.lsp<cr>', 'LSP Info' },
+        }
+        for _, m in ipairs(maps) do
+          vim.keymap.set(m.mode or 'n', m[1], m[2], { buffer = args.buf, desc = m[3] })
+        end
+      end,
+    })
 
-    lsp.on_attach(function(_, bufnr)
-      vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {
-        buffer = bufnr,
-        desc = 'Goto Definition',
-      })
-      vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, {
-        buffer = bufnr,
-        desc = 'Goto declaration',
-      })
-      vim.keymap.set('n', 'gI', vim.lsp.buf.implementation, { buffer = bufnr, desc = 'Goto implementation' })
-      vim.keymap.set('n', 'gr', vim.lsp.buf.references, {
-        buffer = bufnr,
-        desc = 'Goto references',
-      })
-      vim.keymap.set('n', 'K', vim.lsp.buf.hover, {
-        buffer = bufnr,
-        desc = 'Hover',
-      })
-      vim.keymap.set('n', '<leader>cr', vim.lsp.buf.rename, {
-        buffer = bufnr,
-        desc = 'Rename',
-      })
-      vim.keymap.set('n', '<leader>lk', vim.diagnostic.goto_prev, {
-        buffer = bufnr,
-        desc = 'Goto previous diagnostic',
-      })
-      vim.keymap.set('n', '<leader>lj', vim.diagnostic.goto_next, {
-        buffer = bufnr,
-        desc = 'Goto next diagnostic',
-      })
-      vim.keymap.set({ 'n', 'v' }, '<leader>ca', vim.lsp.buf.code_action, { buffer = bufnr, desc = 'Code Action' })
-      vim.keymap.set('n', '<leader>gK', vim.lsp.buf.signature_help, {
-        buffer = bufnr,
-        desc = 'Signature Help',
-      })
-      vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, {
-        buffer = bufnr,
-        desc = 'Signature Help',
-      })
-      vim.keymap.set('n', '<leader>li', ':LspInfo<CR>', {
-        buffer = bufnr,
-        desc = 'LSP Info',
-      })
-    end)
-
-    -- Mason
     vim.keymap.set('n', '<leader>lI', ':Mason<cr>', { desc = 'Mason' })
   end,
 }
