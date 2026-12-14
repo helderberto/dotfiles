@@ -23,7 +23,6 @@ return {
         'tsx',
         'yaml',
         'vim',
-        'ruby',
       }
       require('nvim-treesitter').install(parsers)
 
