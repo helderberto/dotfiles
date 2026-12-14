@@ -17,6 +17,7 @@ return {
         'lua',
         'scss',
         'typescript',
+        'tsx',
         'yaml',
         'vim',
         'elixir',
