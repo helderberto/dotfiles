@@ -1,5 +1,9 @@
 return {
   'neovim/nvim-lspconfig',
+  event = { 'BufReadPre', 'BufNewFile' },
+  keys = {
+    { '<leader>lI', '<cmd>Mason<cr>', desc = 'Mason' },
+  },
   dependencies = {
     { 'williamboman/mason.nvim' },
     { 'williamboman/mason-lspconfig.nvim' },
@@ -76,6 +80,5 @@ return {
       end,
     })
 
-    vim.keymap.set('n', '<leader>lI', ':Mason<cr>', { desc = 'Mason' })
   end,
 }

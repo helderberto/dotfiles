@@ -1,6 +1,7 @@
 return {
   {
     'tpope/vim-fugitive', -- Git commands in nvim
+    event = 'VeryLazy',
     config = function()
       -- Git status (Neogit-like binding)
       vim.keymap.set('n', '<leader>gg', ':G<cr>', { desc = 'Git status' })
@@ -41,12 +42,13 @@ return {
 
   {
     'lewis6991/gitsigns.nvim',
+    event = { 'BufReadPre', 'BufNewFile' },
+    keys = {
+      { '<leader>gb', '<cmd>Gitsigns blame_line<cr>', desc = 'Git Blame' },
+    },
     config = function()
       -- Enable gitsigns
       require('gitsigns').setup()
-
-      -- keymaps
-      vim.keymap.set('n', '<leader>gb', ':Gitsigns blame_line<cr>', { desc = 'Git Blame' })
     end,
   },
 }

@@ -1,5 +1,6 @@
 return {
   'nvim-telescope/telescope.nvim',
+  event = 'VeryLazy',
   dependencies = {
     { 'nvim-lua/plenary.nvim' }, -- Lua utils methods shared with plugins
     { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
