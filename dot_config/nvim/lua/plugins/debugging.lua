@@ -12,27 +12,20 @@ return {
   {
     'mfussenegger/nvim-dap',
     dependencies = {
-      'mxsdev/nvim-dap-vscode-js',
       'rcarriga/nvim-dap-ui',
       'nvim-neotest/nvim-nio',
-      'mxsdev/nvim-dap-vscode-js',
     },
     config = function()
       local dap = require('dap')
       local dapui = require('dapui')
-      local dap_vscode_js = require('dap-vscode-js')
       local dap_utils = require('dap.utils')
 
-      dap_vscode_js.setup({
-        -- node_path = 'node', -- Path of node executable. Defaults to $NODE_PATH, and then "node"
-        debugger_path = vim.fn.stdpath('data') .. '/mason/packages/js-debug-adapter', -- Path to vscode-js-debug installation.
-        debugger_cmd = { 'js-debug-adapter' }, -- Command to use to launch the debug server. Takes precedence over `node_path` and `debugger_path`.
-        adapters = { 'pwa-node' }, -- which adapters to register in nvim-dap
-        -- log_file_path = "(stdpath cache)/dap_vscode_js.log" -- Path for file logging
-        -- log_file_level = false -- Logging level for output to file. Set to false to disable file logging.
-        -- log_console_level = vim.log.levels.ERROR -- Logging level for output to console. Set to false to disable console output.
-        port = 8124, -- or any other free port
-      })
+      dap.adapters['pwa-node'] = {
+        type = 'server',
+        host = 'localhost',
+        port = '${port}',
+        executable = { command = 'js-debug-adapter', args = { '${port}' } },
+      }
 
       for _, ext in ipairs(exts) do
         dap.configurations[ext] = {
