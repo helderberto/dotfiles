@@ -4,7 +4,6 @@ return {
   dependencies = {
     { 'nvim-lua/plenary.nvim' }, -- Lua utils methods shared with plugins
     { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
-    { 'nvim-telescope/telescope-github.nvim' },
   },
   config = function()
     local actions = require('telescope.actions')
@@ -77,7 +76,6 @@ return {
     })
 
     require('telescope').load_extension('fzf')
-    require('telescope').load_extension('gh')
 
     -- Key mappings for Telescope
     local builtin = require('telescope.builtin')
